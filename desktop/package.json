@@ -94,7 +94,7 @@
   "build": {
     "appId": "com.skamerica.claudecodetoolsinstaller",
     "productName": "Claude Code Tools Installer",
-    "copyright": "Copyright © 2026 SK America LLC",
+    "copyright": "Copyright \u00a9 2026 SK America LLC",
     "forceCodeSigning": false,
     "afterSign": "build/notarize.js",
     "artifactName": "Claude-Code-Tools-Installer-${version}-${os}-${arch}.${ext}",
@@ -175,6 +175,14 @@
     "http-cache-semantics": "4.3.0",
     "@electron/get": {
       "global-agent": "4.1.3"
-    }
+    },
+    "cross-spawn": "7.1.2",
+    "tar": "8.1.3",
+    "minimatch@^9.0.0": "11.0.31",
+    "minimatch@^10.0.0": "11.0.31",
+    "semver@^5.0.0": "5.7.3",
+    "semver@^6.0.0": "6.3.2",
+    "semver@^7.0.0": "7.8.6",
+    "semver@~7.7.3": "7.8.6"
   }
 }
