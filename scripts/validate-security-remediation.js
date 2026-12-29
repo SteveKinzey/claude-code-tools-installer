@@ -140,8 +140,10 @@ assert.match(codeqlWorkflow, /cron:\s*'41 8 \* \* 1'/, 'CodeQL must run on the e
 // GuardRails mistakes these public action commit IDs for GitHub keys. Limit its
 // line-specific exception to the two exact upstream references and comments;
 // an extra value, changed revision or additional ignored line must fail this gate.
-const approvedCodeqlReferences = ['init', 'analyze'].map((action) =>
-  `        uses: github/codeql-action/${action}@6f2ac81f5cd81fe351a197ba0b00d91d03cd2aee # v4.39.0; guardrails-disable-line: public upstream commit SHA, not a credential.`);
+const approvedCodeqlReferences = [
+  '        uses: github/codeql-action/init@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.0; guardrails-disable-line: public upstream commit SHA, not a credential.',
+  '        uses: github/codeql-action/analyze@6f2ac81f5cd81fe351a197ba0b00d91d03cd2aee # v4.39.0; guardrails-disable-line: public upstream commit SHA, not a credential.'
+];
 const codeqlReferences = codeqlWorkflow.split('\n').filter((line) => /github\/codeql-action\/(?:init|analyze)@|guardrails-disable-line/.test(line));
 assert.ok(codeqlReferences.length === approvedCodeqlReferences.length
   && codeqlReferences.every((line, index) => line === approvedCodeqlReferences[index]),
