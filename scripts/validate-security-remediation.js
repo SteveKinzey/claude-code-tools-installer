@@ -102,7 +102,7 @@ assert.match(dependabotConfig, /package-ecosystem:\s*github-actions[\s\S]*direct
 assert.match(dependabotConfig, /electron-release-line:[\s\S]*electron-builder/, 'Dependabot must group Electron and packaging dependencies for compatible review.');
 assert.match(dependencyReviewWorkflow, /pull_request:/, 'Dependency review must run on pull requests.');
 assert.doesNotMatch(dependencyReviewWorkflow, /pull_request_target:/, 'Dependency review must not execute with pull_request_target privileges.');
-assert.match(dependencyReviewWorkflow, /actions\/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294/, 'Dependency review must use the pinned GitHub dependency review action.');
+assert.match(dependencyReviewWorkflow, /actions\/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec/, 'Dependency review must use the pinned GitHub dependency review action.');
 assert.match(dependencyReviewWorkflow, /fail-on-severity:\s*high/, 'Dependency review must block new high or critical vulnerabilities.');
 assert.match(dependencyReviewWorkflow, /fail-on-scopes:\s*development, runtime, unknown/, 'Dependency review must cover development, runtime, and unknown scopes.');
 assert.doesNotMatch(fieldGuideHealthWorkflow, /workflow_run:/, 'Health checks must not execute repository scripts from a workflow_run trigger.');
